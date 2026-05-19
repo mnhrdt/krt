@@ -4,6 +4,7 @@
 \usepackage{graphicx}
 \usepackage{amsmath,amsthm}         % fancier math
 \usepackage[hidelinks=false]{hyperref}
+\usepackage{xcolor}
 
 
 \newtheorem{theorem}{Theorem}
@@ -459,7 +460,7 @@ the kernel rank transform (without step) is a~\emph{discontinuous}
 transformation of the original gray-levels.  The figure shows that two
 images that are nearly identical have very different rank transforms.  This
 is a general phenomenon: contrast invariance is a non-differentiable
-property.  In other words, any contrast-invariant operator will be likewise
+property.  In other words, any contrast-invariant operator will be 
 discontinuous:
 
 \begin{definition}[contrast-invariant filter]
@@ -1307,7 +1308,22 @@ uniform distribution), and this must be computed separately.
 		F(t)-\frac{t}{\sum\kappa_i}
 		\right|
 		<\frac{\max\kappa_i}{\sum\kappa_i}
+		\qquad
+		\forall t\in[0,\textstyle\sum\kappa_i]
 	\]
+\end{proposition}
+
+\begin{proposition}
+	Consider a sequence of normalized kernels satisfying the
+	condition \[\max_{i=1,\ldots,N}\kappa_i \le c/N\] for some~$c\ge1$.
+	Let~$K_p$ be the random variable defined as above, applying the~$KRT$ to
+	uniform variables for these kernels.  Then the~$m$-th moment of the
+	variable~$K_p$ satisfies
+\[
+	M_m(K_p) \le \frac{1}{m+1} + B_m \frac{c^m}{N}
+\]
+for some constants~$B_m$.  Notice that this implies that, as~$N$ grows, the
+moments converge to those of a uniform distribution.
 \end{proposition}
 
 
@@ -1343,7 +1359,7 @@ $$\mathrm{cov}\left(\mathcal{W}_\varphi(p),\mathcal{W}_\varphi(q)\right)=
 
 As a consequence, if~$\mathrm{supp}(\varphi)\subseteq B_t(0)$ then the
 variables~$\varphi*\mathcal{W}(p)$ and~$\varphi*\mathcal{W}(q)$ are
-independent when~$\|p-q\|<\frac12t$.
+independent when~$\|p-q\|>\frac12t$.
 
 This allows to compute the expectation
 of~$I_\epsilon(0)=KRT_{\kappa,H}(\mathcal{W}_\epsilon)(0)$
@@ -1401,10 +1417,42 @@ points~$p,q$, namely
 	)
 \]
 \[
-	= E(
+	=
+	{\color{blue}E(}
 		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(p)\cdot
 		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(q)
 	)
+{\color{blue})}
+	-
+	{\color{blue}E(}
+		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(p)
+{\color{blue})}
+	{\color{blue}E(}
+		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(q)
+{\color{blue})}
+\]
+
+We are interested in the limit of this expression,  when~$\epsilon\to 0$.
+The limit of the second term is~$\frac14\left(\int\kappa\right)^2$ as we
+computed above.
+We will see that the limit of the first term exists and it's a function of~$(p,q)$ and the
+kernel~$\kappa$.  Let us name it
+\[
+	\mathrm{corr}(K_p,K_q)
+	:=
+	\lim_{\epsilon\to0}
+	E(
+		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(p)\cdot
+		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(q)
+	)
+\]
+
+Let us rewrite the expression inside the limit:
+
+\[
+	E(
+		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(p)\cdot
+		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(q)
 	)
 \]
 \[
@@ -1422,23 +1470,23 @@ points~$p,q$, namely
 		)dy
 	\right)
 \]
-\[
-	= E\left(
-		\iint
-		\kappa(p-x)H(
-			\mathcal{W}_\epsilon(p)
-			-
-			\mathcal{W}_\epsilon(x)
-		)
-		\kappa(q-y)H(
-			\mathcal{W}_\epsilon(q)
-			-
-			\mathcal{W}_\epsilon(y)
-		)
-		dx
-		dy
-	\right)
-\]
+%\[
+%	= E\left(
+%		\iint
+%		\kappa(p-x)H(
+%			\mathcal{W}_\epsilon(p)
+%			-
+%			\mathcal{W}_\epsilon(x)
+%		)
+%		\kappa(q-y)H(
+%			\mathcal{W}_\epsilon(q)
+%			-
+%			\mathcal{W}_\epsilon(y)
+%		)
+%		dx
+%		dy
+%	\right)
+%\]
 \[
 	= E\left(
 		\iint
@@ -1479,18 +1527,6 @@ points~$p,q$, namely
 		dy
 \]
 
-We are interested in the limit of this expression,  when~$\epsilon\to 0$.
-We will see that the limit exists and it's a function of~$(p,q)$ and the
-kernel~$\kappa$.  Let us name it
-\[
-	\mathrm{cov}(K_p,K_q)
-	:=
-	\lim_{\epsilon\to0}
-	\mathrm{cov}\bigl(
-		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(p),
-		KRT_{\kappa,H}(\mathcal{W}_\epsilon)(q)
-	\bigr)
-\]
 To deal with the limit, notice that for any~$(p,q)$ the
 function~$(x,y)\mapsto\kappa(p-x)\kappa(q-y)$ is integrable in~$R^2\times
 R^2$ and that the expectation is pointwise bounded by~$1$.  Thus by
@@ -1500,7 +1536,7 @@ where~$(p,q,x,y)$ are constant.
 We start with the easier computation for the case when~$p=q$, which will
 give the variance of the~$KRT$ at one point.
 \[
-	\mathrm{cov}(K_p,K_p)
+	\mathrm{corr}(K_p,K_p)
 	=
 	\lim_{\epsilon\to0}
 		\iint
@@ -1544,19 +1580,21 @@ integrals with respect to~$\kappa$ will go to zero.
 More precisely,
 
 \[
-	\mathrm{cov}(K_p,K_p)
+	\mathrm{corr}(K_p,K_p)
 	=
 	\frac13\iint\kappa(p-x)\kappa(p-y)dxdy
+	-\frac14\left(\int\kappa\right)^2
 	=
-	\frac13\left(\int\kappa\right)^2
+	\frac1{12}\left(\int\kappa\right)^2
 \]
 
 
-The computation of~$\mathrm{cov}(K_p,K_p)$ uses a similar idea:
+The computation of~$\mathrm{corr}(K_p,K_q)$ uses a similar idea.  Since~$p\neq q$
+we take~$\varepsilon<\left\|p-q\right\|$
 
 \begin{equation}
 	\label{eq:domainxy}
-	\mathrm{cov}(K_p,K_q)
+	\mathrm{corr}(K_p,K_q)
 	=
 	\lim_{\epsilon\to0}
 	\left(
@@ -1588,7 +1626,9 @@ now, inside the first integral, the expectation
 \]
 involves four independent variables (since all the involved points are
 further than~$\epsilon$), thus the expectation equals~$\frac14$ and the
-covariance equals~$\frac14-\frac14=0$.
+covariance equals~$\frac14-\frac14=0$.  The second integral involves a
+region of vanishing width, where the integral against the kernel~$\kappa$
+vanishes (by dominated convergence).
 
 
 
