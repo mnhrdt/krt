@@ -1,4 +1,4 @@
-\documentclass[12pt]{article}                  % base article class
+\documentclass[12pt,draft]{article}                  % base article class
 %\usepackage[osf,sups]{Baskervaldx}             % baskerville, lining figures
 %\usepackage[bigdelims,baskervaldx]{newtxmath}  % baskerville math
 \usepackage{graphicx}
@@ -1629,6 +1629,103 @@ further than~$\epsilon$), thus the expectation equals~$\frac14$ and the
 covariance equals~$\frac14-\frac14=0$.  The second integral involves a
 region of vanishing width, where the integral against the kernel~$\kappa$
 vanishes (by dominated convergence).
+
+We will now prove now that~$I_\epsilon(p)$ converges in law to a uniform
+variable
+as~$\epsilon\to 0$ (thus, in some sense, the KRT transforms white gaussian
+noise into ``uniform noise'').  The proof is indirect, first we compute the
+moments of the variable~$I_\epsilon$, which converge to those of a uniform
+variable, which satisfy Carleman's moment condition and thus the variables
+converge to a uniform law.
+
+\begin{lemma}
+	Let~$M_p(I_\epsilon)$ be the~$p$-th moment of the random
+	variable~$I_\epsilon(0)$.  Then
+	\begin{equation}\label{eq:momentsIe}
+		\lim_{\epsilon\to0}M_p(I_\epsilon)=\frac1{p+1}\left(\int\kappa\right)^p
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	By definition of moment
+	\[
+		M_p(I_\epsilon)=E(KRT_{\kappa,H}(\mathcal{W}_\epsilon)(0)^p)
+	\]
+	by definition of the KRT
+	\[
+		=E
+		\left(
+		\left(
+		\int_{\mathbf{R}^2}\kappa(0-y)H(\mathcal{W}_\epsilon(0)-\mathcal{W}_\epsilon(y))\mathrm{d} y
+		\right)^p
+		\right)
+	\]
+	now by Fubini's theorem
+	\[
+		=E
+		\left(
+		\int_{\left(\mathbf{R}^2\right)^p}
+		\prod_{i=1}^p
+		\kappa(0-y_i)H(\mathcal{W}_\epsilon(0)-\mathcal{W}_\epsilon(y_i))\mathrm{d}
+		y_i
+		\right)
+	\]
+	by linearity of the expectation
+	\begin{equation}\label{eq:bigmomentintegral}
+		=
+		\int_{\left(\mathbf{R}^2\right)^p}
+		E\left(
+			\prod_{i=1}^p H(\mathcal{W}_\epsilon(0)-\mathcal{W}_\epsilon(y_i))
+		\right)
+		\prod_{i=1}^p \kappa(0-y_i)
+		\mathrm{d} y_i
+	\end{equation}
+	We will split this integral into two parts, defined by the set
+	\[
+		D^p_\epsilon = \left\{
+			(y_1,\ldots,y_p)\in\left(\mathbf{R}^2\right)^p
+			:
+			\left\|y_i\right\|>\epsilon\;\forall i,\ %
+			\left\|y_i-y_j\right\|>\epsilon\;\forall i,j
+		\right\}
+	\]
+	as before, the set~$D_\epsilon^p$ is defined so that
+	the variables~$\mathcal{W}_\epsilon(0),
+	\mathcal{W}_\epsilon(y_1),\ldots
+	\mathcal{W}_\epsilon(y_p)$ are independent when~$(y_1,\ldots,y_p)\in
+	D^p_\epsilon$.
+
+	Now, by dominated convergence the integral on the complement
+	of~$D_\epsilon^p$ vanishes as~$\epsilon\to 0$.
+	integral~\ref{eq:bigmomentintegral}
+	on~$D_\epsilon^p$ involves the expectations
+	\[
+		E\left(
+			\prod_{i=1}^p H(\mathcal{W}_\epsilon(0)-\mathcal{W}_\epsilon(y_i))
+		\right)
+	\]
+	these can be easily computed as the involved variables are independent.
+	For a set of independent, identically distributed variables~$A_0,\ldots
+	A_p$,
+	The expectation of~$H(A_0-A_1)\cdots H(A_0-A_p)$ equals the probability
+	that~$A_0>A_i\forall i$, namely~$\frac{1}{p+1}$.
+
+	Thus the limit goes
+	to~$\displaystyle\frac1{p+1}\left(\int\kappa\right)^p$.
+\end{proof}
+
+\begin{proposition}
+	The variables~$I_\epsilon(0)$ converge in law to a uniform
+	distribution~$U\left(0,\int\kappa\right)$.
+\end{proposition}
+
+\begin{proof}
+	The~$p$-th moment of a variable of type~$U(0,a)$ is~$\frac{a^p}{p+1}$.
+	Thus the previous lemma says that each of the moments of~$I_\epsilon$
+	converges to the moment of a uniform distribution.
+	This sequence of moments satisfies trivially Carleman's condition of
+	moment uniqueness.
+\end{proof}
 
 
 
