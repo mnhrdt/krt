@@ -1,4 +1,5 @@
 \documentclass[12pt,draft]{article}                  % base article class
+%\documentclass[12pt]{article}                  % base article class
 %\usepackage[osf,sups]{Baskervaldx}             % baskerville, lining figures
 %\usepackage[bigdelims,baskervaldx]{newtxmath}  % baskerville math
 \usepackage{graphicx}
@@ -42,7 +43,7 @@
 	of limited slope.
 	We discuss several applications, and its relationship to other operations:
 	noise whitening transforms, local contrast equalization, bilateral
-	filtering
+	filtering.
 \end{abstract}
 
 \bigskip
@@ -1326,6 +1327,56 @@ for some constants~$B_m$.  Notice that this implies that, as~$N$ grows, the
 moments converge to those of a uniform distribution.
 \end{proposition}
 
+\begin{proof}
+	Define the random variables~$X_N = \sum_{i=1}^N \kappa_i H(u_0 - u_i)$
+	where the variables~$u_i$ are continuous, independent and identically
+	distributed.  We want to prove that, for each~$m=1,2,3,\ldots$ we have
+	$\displaystyle\lim_{N\to\infty}E(X_N^m)=\frac1{m+1}$.
+
+	Write
+	\[
+		E\parens{X_N^m}
+		=
+		E\parens{\parens{\sum_{i=1}^N \kappa_i H(u_0 - u_i)}^m\ }
+	\]
+	to simplify the notation, we will assume all sums are through indexes
+	going from~$1$ to~$N$ and write~$H_i=H(u_0-u_i)$, thus
+	\(
+		E\parens{X_N^m}
+		=
+		E\parens{\parens{\sum_i \kappa_i H_i}^m\ }.
+	\)
+	Now, developing the power
+	\[
+		E\parens{X_N^m}
+		=
+		E\parens{\sum_{i_1,\ldots,i_m}
+			\prod_{s=1}^m k_{i_s} H_{i_s}
+		}
+	\]
+	by linearity of expectation
+	\[
+		E\parens{X_N^m}
+		=
+		\sum_{i_1,\ldots,i_m}
+			\parens{
+				\prod_{s=1}^m
+				k_{i_s}
+			}
+			E\parens{
+				\prod_{s=1}^m
+				H_{i_s}
+			}
+	\]
+	Now, we will divide this sum into two parts
+	by~$\displaystyle\sum_{\mathrm{all\ different}}$
+	and~$\displaystyle\sum_{\mathrm{some\ equal}}$ according to whether there
+	are repeated indices~$i_1,\ldots,i_m$ or not.  The first sum has~$O(N^m)$
+	terms and the second has~$O(N^{m-1})$ terms, thus the first sum will
+	clearly dominate.
+
+\end{proof}
+
 
 
 \clearpage
@@ -1349,7 +1400,8 @@ and, as a consequence~$\varphi*\mathcal{W}$ is well defined and
 
 $$\varphi*\mathcal{W}(p) \sim\ N\left(0,\int\varphi^2\right)$$
 
-for all~$p\in\mathbf{R}^2$.
+for all~$p\in\mathbf{R}^2$.  We use the
+notation~$\mathcal{W}_\varphi=\varphi*\mathcal{W}$.
 
 And
 
@@ -1359,7 +1411,9 @@ $$\mathrm{cov}\left(\mathcal{W}_\varphi(p),\mathcal{W}_\varphi(q)\right)=
 
 As a consequence, if~$\mathrm{supp}(\varphi)\subseteq B_t(0)$ then the
 variables~$\varphi*\mathcal{W}(p)$ and~$\varphi*\mathcal{W}(q)$ are
-independent when~$\|p-q\|>\frac12t$.
+independent when~$\|p-q\|>2t$.  Let us denote
+by~$\mathcal{W}_\epsilon=\mathcal{W}_\varphi$ with~$\varphi$ a smooth
+function with support inside~$B_{\epsilon/2}(0)$.
 
 This allows to compute the expectation
 of~$I_\epsilon(0)=KRT_{\kappa,H}(\mathcal{W}_\epsilon)(0)$
@@ -1389,7 +1443,7 @@ $$
 
 $$
 E(I_\epsilon(0))
-\geq
+\leq
 \pi\epsilon^2\int\kappa +
 \int_{|q|\geq\epsilon}
 \kappa(-q)E(H(
@@ -1401,8 +1455,11 @@ $$
 
 and the expectation inside the integral is~$\frac12$, thus it
 can be seen the limit as~$\epsilon\to0$ is
-$\frac12\int\kappa$.  NOTE: there are maybe regularity hypotheses on~$\kappa$, for
-example that it is smooth enough around~$0$.
+$\frac12\int\kappa$.
+%NOTE: there are maybe regularity hypotheses on~$\kappa$, for
+%example that it is smooth enough around~$0$.
+NOTE: the limit~$\lim_{\epsilon\to0}\int_{|q|\ge\epsilon}\kappa=\int\kappa$
+follows by the dominated convergence theorem.
 
 \bigskip
 
@@ -1674,41 +1731,62 @@ converge to a uniform law.
 	\begin{equation}\label{eq:bigmomentintegral}
 		=
 		\int_{\left(\mathbf{R}^2\right)^p}
+		\prod_{i=1}^p \kappa(0-y_i)
 		E\left(
 			\prod_{i=1}^p H(\mathcal{W}_\epsilon(0)-\mathcal{W}_\epsilon(y_i))
 		\right)
-		\prod_{i=1}^p \kappa(0-y_i)
 		\mathrm{d} y_i
 	\end{equation}
-	We will split this integral into two parts, defined by the set
+	Now, taking limits and applying dominated convergence
 	\[
-		D^p_\epsilon = \left\{
-			(y_1,\ldots,y_p)\in\left(\mathbf{R}^2\right)^p
-			:
-			\left\|y_i\right\|>\epsilon\;\forall i,\ %
-			\left\|y_i-y_j\right\|>\epsilon\;\forall i,j
-		\right\}
+		\lim_{\epsilon\to0}
+		M_p(I_\epsilon)
+		=
+		\int_{\left(\mathbf{R}^2\right)^p}
+		\prod_{i=1}^p \kappa(0-y_i)
+		\lim_{\epsilon\to0}
+		E\left(
+			\prod_{i=1}^p H(\mathcal{W}_\epsilon(0)-\mathcal{W}_\epsilon(y_i))
+		\right)
+		\mathrm{d} y_i
 	\]
-	as before, the set~$D_\epsilon^p$ is defined so that
-	the variables~$\mathcal{W}_\epsilon(0),
-	\mathcal{W}_\epsilon(y_1),\ldots
-	\mathcal{W}_\epsilon(y_p)$ are independent when~$(y_1,\ldots,y_p)\in
-	D^p_\epsilon$.
-
-	Now, by dominated convergence the integral on the complement
-	of~$D_\epsilon^p$ vanishes as~$\epsilon\to 0$.
-	integral~\ref{eq:bigmomentintegral}
-	on~$D_\epsilon^p$ involves the expectations
+	Now, out of a closed zero-measure set, we have that~$y_i\neq y_j\forall i,j$
+	and~$y_i\neq0\forall i$.  We can then take~$\epsilon>0$ so that all
+	the~$p+1$ variables~$\mathcal{W}_\epsilon(0),\mathcal{W}_\epsilon(y_i)$
+	are independent and the expectation
+%	{\color{gray}
+%	We will split this integral into two parts, defined by the set
+%	\[
+%		D^p_\epsilon = \left\{
+%			(y_1,\ldots,y_p)\in\left(\mathbf{R}^2\right)^p
+%			:
+%			\left\|y_i\right\|>\epsilon\;\forall i,\ %
+%			\left\|y_i-y_j\right\|>\epsilon\;\forall i,j
+%		\right\}
+%	\]
+%	as before, the set~$D_\epsilon^p$ is defined so that
+%	the variables~$\mathcal{W}_\epsilon(0),
+%	\mathcal{W}_\epsilon(y_1),\ldots
+%	\mathcal{W}_\epsilon(y_p)$ are independent when~$(y_1,\ldots,y_p)\in
+%	D^p_\epsilon$.
+%
+%	Now, by dominated convergence the integral on the complement
+%	of~$D_\epsilon^p$ vanishes as~$\epsilon\to 0$.
+%	integral~\ref{eq:bigmomentintegral}
+%	on~$D_\epsilon^p$ involves the expectations
+%}
 	\[
 		E\left(
 			\prod_{i=1}^p H(\mathcal{W}_\epsilon(0)-\mathcal{W}_\epsilon(y_i))
 		\right)
 	\]
-	these can be easily computed as the involved variables are independent.
-	For a set of independent, identically distributed variables~$A_0,\ldots
-	A_p$,
-	The expectation of~$H(A_0-A_1)\cdots H(A_0-A_p)$ equals the probability
-	that~$A_0>A_i\forall i$, namely~$\frac{1}{p+1}$.
+	can be easily computed.
+	Indeed, for a set of independent, identically distributed
+	variables~$A_0,\ldots A_p$,
+	the expectation of~$H(A_0-A_1)\cdots H(A_0-A_p)$ equals the probability
+	that~$A_0>A_i\forall i$, which is~$\frac{1}{p+1}$ given that among
+	the~$(p+1)!$ possible orderings of the variables, there are~$p!$ of them
+	where~$A_0$ is the largest one.
 
 	Thus the limit goes
 	to~$\displaystyle\frac1{p+1}\left(\int\kappa\right)^p$.
@@ -1731,15 +1809,15 @@ converge to a uniform law.
 
 
 
-\begin{figure}
-	\centering
-	\includegraphics[width=0.5\linewidth]{f/domain.jpg}
-	\caption{
-		\label{fig:domainxy}
-		The blue part of the plain represents the domain of integration of the
-		first integral in equation~\ref{eq:domainxy}.
-	}
-\end{figure}
+%\begin{figure}
+%	\centering
+%	\includegraphics[width=0.5\linewidth]{f/domain.jpg}
+%	\caption{
+%		\label{fig:domainxy}
+%		The blue part of the plain represents the domain of integration of the
+%		first integral in equation~\ref{eq:domainxy}.
+%	}
+%\end{figure}
 
 
 
