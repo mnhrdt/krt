@@ -1265,7 +1265,7 @@ uniform distribution), and this must be computed separately.
 	variables with density.
 	Then the law of the random variable
 	\[
-		K_p = \sum_{i\in\mathcal N}H(X_p-X_{p+1})
+		K_p = \sum_{i\in\mathcal N}H(X_p-X_{p+i})
 	\]
 	is uniform~$P(K_p=t)=\frac1{N+1}$ for~$t=0,\ldots,N$.
 \end{proposition}
@@ -1290,7 +1290,7 @@ uniform distribution), and this must be computed separately.
 	variables with density.
 	Then the law of the random variable
 	\[
-		K_p = \sum_{i\in\mathcal N}\kappa_i H(X_p-X_{p+1})
+		K_p = \sum_{i\in\mathcal N}\kappa_i H(X_p-X_{p+i})
 	\]
 	is given by
 	\[
@@ -1321,17 +1321,21 @@ uniform distribution), and this must be computed separately.
 	independent variables for these kernels.  Then the~$m$-th moment of the
 	variable~$K_p$ satisfies
 \[
-	M_m(K_p) \le \frac{1}{m+1} + B_m \frac{c^m}{N}
+	\left|
+	M_m(K_p)
+	-\frac{1}{m+1}
+	\right|
+	\le
+	\frac{m(m-1)}2 \frac{c^m}{N}
 \]
-for some constants~$B_m$.  Notice that this implies that, as~$N$ grows, the
+Notice that this implies that, as~$N$ grows, the
 moments converge to those of a uniform distribution.
 \end{proposition}
 
 \begin{proof}
 	Define the random variables~$X_N = \sum_{i=1}^N \kappa_i H(u_0 - u_i)$
 	where the variables~$u_i$ are continuous, independent and identically
-	distributed.  We want to prove that, for each~$m=1,2,3,\ldots$ we have
-	$\displaystyle\lim_{N\to\infty}E(X_N^m)=\frac1{m+1}$.
+	distributed.
 
 	Write
 	\[
@@ -1369,12 +1373,94 @@ moments converge to those of a uniform distribution.
 			}
 	\]
 	Now, we will divide this sum into two parts
-	by~$\displaystyle\sum_{\mathrm{all\ different}}$
-	and~$\displaystyle\sum_{\mathrm{some\ equal}}$ according to whether there
-	are repeated indices~$i_1,\ldots,i_m$ or not.  The first sum has~$O(N^m)$
-	terms and the second has~$O(N^{m-1})$ terms, thus the first sum will
+	by~$\sum_{\cal{D}}$
+	and~$\sum_{\cal{R}}$ according to whether all the
+	indices~$i_1,\dots,i_m$ are different (D) or there is at least one pair of
+	repeated indices (R).
+	The important idea is that~$\sum_D$ has~$O(N^m)$
+	terms and~$\sum_R$ has~$O(N^{m-1})$ terms, thus the first sum will
 	clearly dominate.
 
+	More precisely, we will prove these two inequalitites
+\begin{equation}\label{eq:momentDRboth}
+	\frac{1}{m+1} - \frac{m(m-1)}2 \frac{c^m}{N}
+	\ \le\ %
+	M_m(K_p)
+	\ \le\ %
+	\frac{1}{m+1} + \frac{m(m-1)}2 \frac{c^m}{N}
+\end{equation}
+For that, we write
+\begin{equation}\label{eq:momentDR}
+	\textstyle
+	E(X_N^m)
+	=
+	\frac{1}{m+1}\sum_D\prod_s k_{i_s}
+	+
+	\sum_R(\prod_s k_{i_s})E(\prod_s H_{i_s})
+\end{equation}
+where, for the first term, we have used the fact that, if all indices are
+different, then~$E(\prod_s H(u_0-u_{i_s}))=P(u_0>u_{1}\wedge\cdots\wedge
+u_0>u_{m})= \frac{1}{m+1}$.
+
+We will prove both inequalities by reasoning upon the decomposition in
+equation~\ref{eq:momentDR}.  For the first inequality, since all the terms
+are positive, we have
+\[
+	\frac{1}{m+1}\sum_D\prod_s k_{i_s}
+	\le
+	E(X_N^m)
+\]
+Now, since the kernel is normalized, we have
+\begin{equation}\label{eq:momentDRone}
+	1=(\sum_i k_i)^m=
+	\sum_D\prod_s k_{i_s}
+	+
+	\sum_R\prod_s k_{i_s}
+\end{equation}
+replacing into the previous inequality
+\begin{equation}\label{eq:momentDRlhi}
+	\frac{1}{m+1}\left(
+		1-
+		\sum_R\prod_s k_{i_s}
+	\right)
+	\le
+	E(X_N^m)
+\end{equation}
+now, using the hypothesis that all the~$k_i\le c/N$, we have that
+\begin{equation}\label{eq:momentDRbase}
+	\sum_R\prod_s k_{i_s}
+	\le
+	\sum_R\left(\frac{c}{N}\right)^m
+	\le
+	N^{m-1}{m \choose k}\frac{c^m}{N^m}
+	=
+	{m\choose k}\frac{c^m}N
+\end{equation}
+(using a rough estimate on the last majoration).  And combining
+inequalities~\ref{eq:momentDRbase} and~\ref{eq:momentDRlhi} we obtain
+\[
+	\frac{1}{m+1}\left(
+		1-
+	{m\choose k}\frac{c^m}N
+	\right)
+	\le
+	E(X_N^m)
+\]
+which is the left side inequality in \ref{eq:momentDRboth}.
+For the right side inequality, we take equation \ref{eq:momentDR}, and the
+first term is bounded by~$\frac{1}{m+1}$ (due to equation
+\ref{eq:momentDRone}).  For the second term, the expectations are upper
+bounded by~$1$, and combining it with inequality \ref{eq:momentDRbase} we
+obtain
+\[
+	E(X_N^m)
+	\le
+	\frac{1}{m+1}
+	+
+	{m\choose k}\frac{c^m}N
+\]
+which is the right side inequality in \ref{eq:momentDRboth}, and completes
+the proof.
 \end{proof}
 
 
