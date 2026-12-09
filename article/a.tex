@@ -1314,6 +1314,34 @@ uniform distribution), and this must be computed separately.
 	\]
 \end{proposition}
 
+NOTES:\\
+Assuming that~$\sum\kappa_i=1$, we can interpret~$F(t)$ above as a
+piecewise-constant function
+defined on the~$N$-simplex~$\vec\kappa\mapsto F^N_{\vec\kappa}(t)$
+(keeping~$t$ constant).  We
+can write
+\[
+	F^N_{\vec\kappa}(t)
+	=
+	\sum_{A:t\ge\sum_{i\in A}\kappa_i}
+	\frac1{(N+1){N\choose|A|}}
+\]
+where the sum runs over all subsets~$A$ of indices~$\{1,\ldots,N\}$ such
+that the corresponding sum of~$\kappa_i$ is smaller than~$t$.
+
+We check the following properties of~$F$:
+
+1. $t<0\implies F^N_{\vec\kappa}(t)=0$
+
+2. $t\ge\implies F^N_{\vec\kappa}(t)=1$
+
+3. $F^N_{\vec\kappa}=F^N_{\sigma\vec\kappa}$ (invariance to order of
+the weights)
+
+4. $F^N_{\vec\kappa}=F^{N+1}_{(\vec\kappa,0)}$ (invariance to adding zero
+weights)
+
+
 \begin{proposition}
 	Consider a sequence of normalized kernels satisfying the
 	condition \[\max_{i=1,\ldots,N}\kappa_i \le c/N\] for some~$c\ge1$.
