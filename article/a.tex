@@ -1341,6 +1341,61 @@ the weights)
 4. $F^N_{\vec\kappa}=F^{N+1}_{(\vec\kappa,0)}$ (invariance to adding zero
 weights)
 
+5. $F^N_{\vec\kappa}(t)=\frac1{N+1}\left(
+	H(t)+\sum_{i=1}^N F^{N-1}_{\vec\kappa\setminus i}(t-\kappa_i)
+\right)$ (recurrence relation)
+
+Observation: the recurrence involves non-normalized kernels.
+
+Claim: for~$t\in[0,s]$, $\left|F^N_{\vec\kappa}(t)-t/s\right|\le m/s$, where~$s=\sum\kappa_i$
+and~$m=\max\kappa_i$.
+
+Sketch of proof\\
+The claim follows by induction upon the recurrence relation.  For~$N=1$ we
+have~$m=s=\kappa_1$ and~$F^1(t)=1/2$.
+
+We will prove that
+$F^N_{\vec\kappa}(t)\le\frac{m+t}s$
+
+Induction hypothesis
+$$
+F^{N-1}_{\vec\kappa\setminus i}(t-\kappa_i)
+\le
+\frac{m+t-\kappa_i}{s-\kappa_i}
+=
+1-\frac{s-t-m}{s-\kappa_i}
+$$
+
+By the arithmetic-geometric mean inequality (check)
+$$
+\frac{s-t-m}{s-\kappa_i}
+\ge
+\frac1s\left(1+\frac{\kappa_i}s\right)
+$$
+
+Thus
+$$
+F^{N-1}_{\vec\kappa\setminus i}(t-\kappa_i)
+\le
+1-\frac1s\left(1+\frac{\kappa_i}s\right)
+$$
+
+Summing for all~$i$
+$$
+\sum_{i=1}^NF^{N-1}_{\vec\kappa\setminus i}(t-\kappa_i)
+\le
+\sum_i\left(
+	1-\frac{s-t-m}{s-\kappa_i}
+\right)
+=
+\frac{N+1}{s}(t+m)-1
+$$
+
+
+
+
+
+
 
 \begin{proposition}
 	Consider a sequence of normalized kernels satisfying the
